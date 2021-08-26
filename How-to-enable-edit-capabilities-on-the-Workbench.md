@@ -1,9 +1,10 @@
-Our simulation setup data model evolves fast. If you see the following message when opening your simulation on the Workbench, it means that your simulation was created using an old schema of the simulation setup model:
-> Update your simulation setup to the latest version via the SimScale API to enable workbench being fully functional.
+Compatibility with the Workbench is not fully supported yet. In particular, there is no guarantee that Simulations created via the SimScale API can be modified using the Workbench. If your Simulation model corresponds to a schema version other than the latest one, modification using the Workbench will not be possible. This is to prevent any unexpected change to your model that would make it incompatible with your code. 
 
-To prevent unexpected changes that could break any client integration code, editing mode on the Workbench will be disabled until you update your simulation to the latest published version. You can still run simulations and continue editing your simulation setup via the API or the SDK.
+Follow the instructions below to update your models with the latest published schema version. **Important:** edit mode can still be disabled even if you are using the latest published Simulation Spec schema version. This is because the Workbench might use a newer schema version that is not available yet to SimScale API clients. You will have to wait until a new Simulation Spec schema version is released.
 
-### Steps to enable edit capabilities on the Workbench:
+As a workaround, you can duplicate the Simulation or Mesh Operation on the Workbench. Modification will be enabled for the copy. The same can be achieved by copying the entire Project. Also, you can still run simulations and continue editing your setup via the API or the SDK.
+
+### Steps to enable edit capabilities on the Workbench
 We are going to assume the latest SDK version is `0.0.12` and the latest simulation version is `0.7`, but you should use the values for your SDK. They are found in the release notes.
 1. Update your local SDK installation to the latest version (`0.0.12`)
 1. If you explicitly set the Simulation schema version when you create SimulationSpec objects in your code, update the version number to the latest version (`0.7`):
